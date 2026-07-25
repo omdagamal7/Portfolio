@@ -1,0 +1,38 @@
+<section id="about">
+  <div class="container">
+    <div class="section-tag">01 — about</div>
+    <h2 class="section-title reveal" #revealEl>Who I am</h2>
+
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal" #revealEl>
+        <div class="about-photo">
+          <img [src]="photoUrl" alt="Emad Jammal">
+        </div>
+        <div class="about-badge">
+          <span class="badge-dot"></span> Angular Track
+        </div>
+      </div>
+
+      <div class="about-text reveal" #revealEl>
+        <div class="kicker">Front-end developer</div>
+        <h3>Angular-focused, detail-obsessed.</h3>
+        <p>
+          I'm <b>Emad Jammal</b>, 22 years old, based in Alexandria.
+          I work as a <b>front-end developer</b> on the <b>Angular</b> track, currently
+          shipping production features for an e-commerce platform — from reactive
+          state with RxJS to performance and SEO improvements. Graduated from
+          <b>Rout Academy</b>.
+        </p>
+
+        <ul class="contact-list">
+          @for (item of contactInfo; track item.value) {
+          <li>
+            <span class="ci"><i [class]="item.icon"></i></span>
+            {{ item.value }}
+          </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

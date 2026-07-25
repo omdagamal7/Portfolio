@@ -1,0 +1,57 @@
+<section id="home" class="hero container">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span class="pulse"></span> available for opportunities</div>
+
+    <h1>Building fast, <span class="grad">accessible</span> Angular interfaces.</h1>
+
+    <p class="lead">
+      I'm Emad Jammal, a front-end developer from Alexandria, Egypt focused on the
+      Angular ecosystem — turning designs into performant, SEO-friendly, reactive
+      experiences on the web.
+    </p>
+
+    <div class="hero-cta">
+      <a download [href]="resumePath" class="btn btn-primary">
+        <i class="fa-solid fa-download"></i> Download CV
+      </a>
+      <a href="#portfolio" class="btn btn-ghost">
+        <i class="fa-solid fa-code"></i> View Work
+      </a>
+    </div>
+
+    <div class="hero-social">
+      @for (social of socialLinks; track social.url) {
+      <a target="_blank" rel="noopener noreferrer" [href]="social.url" class="icon">
+        <i [class]="social.icon"></i>
+      </a>
+      }
+    </div>
+  </div>
+
+  @defer(on viewport) {
+  <div class="code-window">
+    <div class="code-titlebar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="filename">developer.ts</span>
+    </div>
+
+    <div class="code-body">
+      @for (line of codeLines; track line.n) {
+      @if (visibleCount() > $index) {
+      <div class="code-line">
+        <span class="ln">{{ line.n }}</span>
+        @for (token of line.tokens; track $index) {
+        <span [class]="'tok-' + token.type">{{ token.text }}</span>
+        }
+      </div>
+      }
+      }
+      @if (showCursor()) {
+      <span class="cursor-blink"></span>
+      }
+    </div>
+  </div>
+  } @placeholder {
+    <div></div>
+  }
+</section>

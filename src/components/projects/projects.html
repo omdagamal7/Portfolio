@@ -1,0 +1,31 @@
+<section id="portfolio">
+  <div class="container">
+    <div class="section-tag">03 — portfolio</div>
+    <h2 class="section-title reveal">Selected work</h2>
+
+    <div class="portfolio-filter reveal in">
+      @for (f of filters; track $index) {
+      <button class="filter-btn" [class.active]="activeFilter === f.value" (click)="setFilter(f.value)">
+        {{ f.label }}
+      </button>
+      }
+    </div>
+
+    <div class="portfolio-grid">
+      @for (item of filteredItems; track item.title) {
+      <div class="p-card reveal" [attr.data-cat]="item.category">
+        <img [src]="item.img" [alt]="item.alt" />
+        <a [href]="item.link" target="_blank" class="p-link" aria-label="Open project">
+          <span class="p-link-icon">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </span>
+        </a>
+        <div class="p-overlay">
+          <span>{{ item.type }}</span>
+          <h4>{{ item.title }}</h4>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</section>

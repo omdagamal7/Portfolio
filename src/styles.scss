@@ -1,1 +1,84 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/scss/bootstrap';
+
+:root {
+  --bg: #0b0e14;
+  --surface: #11151d;
+  --surface-2: #161c26;
+  --border: #232a37;
+  --text: #e7ebf3;
+  --text-dim: #8a93a6;
+  --accent: #7c5cff;
+  --accent-2: #43e6b5;
+  --accent-3: #ff6b6b;
+  --shadow: 0 20px 60px -20px rgba(124, 92, 255, 0.35);
+  --radius: 14px;
+  --mono: 'JetBrains Mono', monospace;
+  --display: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+}
+
+html[data-theme='light'] {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #e4e7f2;
+  --border: #c9cee0;
+  --text: #14161f;
+  --text-dim: #565c6b;
+  --accent: #6d4dfa;
+  --shadow: 0 20px 60px -25px rgba(109, 77, 250, 0.22);
+}
+html {
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  overflow-x: hidden;
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+@media (width <= 580px) {
+  .container {
+    padding-inline: 12px !important;
+  }
+}

@@ -1,0 +1,22 @@
+<header class="site-header" [class.scrolled]="isScrolled()">
+  <nav class="navbar container">
+    <div class="brand"><span class="bracket">&lt;</span>Emad<span class="bracket">/&gt;</span></div>
+
+    <ul class="nav-links m-0" #navLinksList>
+      <span class="nav-indicator" #indicator></span>
+      <li *ngFor="let link of navLinks; let i = index" #navItem class="p-0">
+        <a [href]="'#' + link.href" [class.active]="activeSection() === link.href">
+          {{ link.label }}
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="theme-toggle" role="button" aria-label="Toggle theme" (click)="toggleTheme()">
+        <div class="knob " [class.light]="theme() === 'light'">
+          <i class="pi {{theme() == 'dark' ? 'pi-moon' : 'pi-sun'}}"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

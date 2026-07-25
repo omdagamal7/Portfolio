@@ -1,0 +1,30 @@
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="section-tag">02 — skills</div>
+    <h2 class="section-title reveal" #revealEl>What I work with</h2>
+
+    <div class="skills-grid">
+      @for (skill of skills; track skill.name) {
+        <div
+          class="skill-card reveal"
+          [class.new]="skill.isNew"
+          [style.--sk-color]="skill.color"
+          #revealEl
+          #cardEl
+          (mousemove)="onCardMouseMove($event, cardEl)"
+        >
+          <div class="skill-icon-wrap">
+            <span class="skill-icon">
+              @if (skill.iconClass) {
+                <i [class]="skill.iconClass"></i>
+              } @else if (skill.iconImg) {
+                <img [src]="skill.iconImg" [alt]="skill.name">
+              }
+            </span>
+          </div>
+          <div class="skill-name">{{ skill.name }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
