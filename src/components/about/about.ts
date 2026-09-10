@@ -3,8 +3,6 @@ import {
   ElementRef,
   AfterViewInit,
   OnDestroy,
-  ViewChildren,
-  QueryList,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -16,8 +14,6 @@ import { CommonModule } from '@angular/common';
   styleUrl: './about.scss'
 })
 export class About implements AfterViewInit, OnDestroy {
-  @ViewChildren('revealEl') revealElements!: QueryList<ElementRef<HTMLElement>>;
-
   photoUrl = 'emad.jpeg';
 
   contactInfo = [
@@ -28,7 +24,12 @@ export class About implements AfterViewInit, OnDestroy {
 
   private observer?: IntersectionObserver;
 
+  constructor(private hostRef: ElementRef<HTMLElement>) { }
+
   ngAfterViewInit(): void {
+    const revealElements =
+      this.hostRef.nativeElement.querySelectorAll<HTMLElement>('.reveal');
+
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -41,7 +42,7 @@ export class About implements AfterViewInit, OnDestroy {
       { threshold: 0.15 }
     );
 
-    this.revealElements.forEach((el) => this.observer?.observe(el.nativeElement));
+    revealElements.forEach((el) => this.observer?.observe(el));
   }
 
   ngOnDestroy(): void {

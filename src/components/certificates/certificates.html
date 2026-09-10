@@ -1,0 +1,23 @@
+<section id="certificates">
+  <div class="container">
+    <div class="section-tag">03 — certificates</div>
+    <h2 class="section-title reveal" #revealEl>My Certifications</h2>
+
+    <div class="certificates-grid">
+      @for (cert of certificates; track cert.image) {
+        <div class="certificate-card reveal" #revealEl>
+          <div class="certificate-image">
+            <img [src]="cert.image" [alt]="cert.title">
+          </div>
+          <div class="certificate-info">
+            <h3>{{ cert.title }}</h3>
+            <div class="certificate-meta">
+              <span class="issuer">{{ cert.issuer }}</span>
+              <span class="date">{{ cert.date }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
