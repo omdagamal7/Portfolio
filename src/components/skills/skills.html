@@ -22,6 +22,9 @@
               }
             </span>
           </div>
+          @if (skill.badge) {
+            <span class="skill-badge">{{ skill.badge }}</span>
+          }
           <div class="skill-name">{{ skill.name }}</div>
         </div>
       }

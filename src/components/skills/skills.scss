@@ -157,6 +157,31 @@
       background 0.3s ease;
   }
 
+  .skill-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--sk-color, var(--accent-2));
+    border: 1px solid var(--sk-color, var(--accent-2));
+    border-radius: 99px;
+    padding: 3px 9px;
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    transition:
+      transform 0.3s ease,
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .skill-card:hover .skill-badge {
+    transform: scale(1.08);
+    background: var(--sk-color, var(--accent-2));
+    color: var(--bg);
+  }
+
   .skill-card.new:hover::after {
     transform: scale(1.1);
     background: var(--accent-2);

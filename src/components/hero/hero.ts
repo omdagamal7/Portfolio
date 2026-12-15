@@ -20,7 +20,7 @@ interface CodeLine {
   styleUrl: './hero.scss'
 })
 export class Hero implements OnInit, OnDestroy {
-  resumePath = 'Emad Jammal Resume.pdf';
+  resumePath = 'emad-jammal-resume.pdf';
 
   socialLinks = [
     { icon: 'fa-brands fa-facebook-f', url: 'https://www.facebook.com/3mad.jammal/' },
@@ -54,7 +54,7 @@ export class Hero implements OnInit, OnDestroy {
       tokens: [
         { text: '  role', type: 'var' },
         { text: ': ', type: 'punc' },
-        { text: '"Front-End Developer"', type: 'str' },
+        { text: '"Angular Dev & QA Expert"', type: 'str' },
         { text: ',', type: 'punc' },
       ],
     },
@@ -74,6 +74,17 @@ export class Hero implements OnInit, OnDestroy {
     {
       n: 5,
       tokens: [
+        { text: '  testing', type: 'var' },
+        { text: ': [', type: 'punc' },
+        { text: '"Manual QA"', type: 'str' },
+        { text: ', ', type: 'punc' },
+        { text: '"API Testing"', type: 'str' },
+        { text: '],', type: 'punc' },
+      ],
+    },
+    {
+      n: 6,
+      tokens: [
         { text: '  location', type: 'var' },
         { text: ': ', type: 'punc' },
         { text: '"Alexandria, EG"', type: 'str' },
@@ -81,19 +92,19 @@ export class Hero implements OnInit, OnDestroy {
       ],
     },
     {
-      n: 6,
+      n: 7,
       tokens: [
         { text: '  focus', type: 'fn' },
         { text: '(): ', type: 'punc' },
-        { text: '"performance & clean UI"', type: 'str' },
+        { text: '"clean UI & zero-bug releases"', type: 'str' },
       ],
     },
     {
-      n: 7,
+      n: 8,
       tokens: [{ text: '}', type: 'punc' }],
     },
     {
-      n: 9,
+      n: 10,
       tokens: [{ text: '// always shipping.', type: 'com' }],
     },
   ];

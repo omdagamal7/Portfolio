@@ -24,7 +24,7 @@ export class Projects implements AfterViewInit, OnDestroy {
 
   activeFilter: FilterType = 'all';
 
-  
+
 
   filters: { label: string; value: FilterType }[] = [
     { label: 'All', value: 'all' },
@@ -34,6 +34,14 @@ export class Projects implements AfterViewInit, OnDestroy {
   ];
 
   items: PortfolioItem[] = [
+    {
+      category: 'game',
+      img: 'card4games.png',
+      alt: 'E-commerce APP',
+      link: 'https://card4games.com',
+      title: 'Card4Games',
+      type: 'Landing Page'
+    },
     {
       category: 'app',
       img: 'e-commerce.png',
