@@ -54,7 +54,7 @@ export class Hero implements OnInit, OnDestroy {
       tokens: [
         { text: '  role', type: 'var' },
         { text: ': ', type: 'punc' },
-        { text: '"Angular Dev & QA Expert"', type: 'str' },
+        { text: '"Angular Dev & QA Testing"', type: 'str' },
         { text: ',', type: 'punc' },
       ],
     },

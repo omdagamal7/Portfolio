@@ -1,5 +1,4 @@
 import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChildren, QueryList } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 interface Skill {
   name: string;
@@ -13,7 +12,7 @@ interface Skill {
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './skills.html',
   styleUrl: './skills.scss'
 })
@@ -32,8 +31,8 @@ export class SkillsComponent implements AfterViewInit, OnDestroy {
     { name: 'RxJS', color: '#b7178c', iconClass: 'fa-solid fa-arrows-turn-to-dots' },
     { name: 'NGRX', color: '#a51e9c', iconImg: 'ngrx-logo.svg' },
     { name: 'Jasmine', color: '#8a4182', iconImg: 'Jasmine.svg' },
-    { name: 'Manual Testing', color: '#43e6b5', iconClass: 'fa-solid fa-clipboard-check', badge: 'expert' },
-    { name: 'API Testing', color: '#ff6c37', iconClass: 'fa-solid fa-plug', badge: 'expert' },
+    { name: 'Manual Testing', color: '#43e6b5', iconClass: 'fa-solid fa-clipboard-check', },
+    { name: 'API Testing', color: '#ff6c37', iconClass: 'fa-solid fa-plug' },
     { name: 'Test Case Design', color: '#7c5cff', iconClass: 'fa-solid fa-list-check' },
     { name: 'Bug Tracking & QA', color: '#ff6b6b', iconClass: 'fa-solid fa-bug' },
     { name: 'Regression Testing', color: '#38bdf8', iconClass: 'fa-solid fa-shield-halved' },
